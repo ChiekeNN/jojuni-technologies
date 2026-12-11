@@ -830,7 +830,7 @@ function EntryForm({
           <TextInput
             autoFocus
             value={description}
-            placeholder={isIncome ? "e.g. Meridian milestone payment" : "e.g. Cloud hosting"}
+            placeholder={isIncome ? "e.g. Milestone payment" : "e.g. Cloud hosting"}
             onChange={(event) => setDescription(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter") submit();

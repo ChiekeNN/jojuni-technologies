@@ -255,7 +255,7 @@ function NewDocModal({
           {kind === "link" ? (
             <TextInput value={body} onChange={(event) => setBody(event.target.value)} placeholder="https://" />
           ) : (
-            <TextArea value={body} onChange={(event) => setBody(event.target.value)} placeholder={kind === "file" ? "e.g. Shared Drive › Meridian › SOW.pdf" : "Write it here…"} />
+            <TextArea value={body} onChange={(event) => setBody(event.target.value)} placeholder={kind === "file" ? "e.g. Shared Drive › Client name › SOW.pdf" : "Write it here…"} />
           )}
         </Field>
         <Field label="Visibility">
