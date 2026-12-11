@@ -28,7 +28,7 @@ export function PortfolioPage() {
 
       <section className="px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-[1380px] space-y-20">
-          {caseStudies.map((study, index) => (
+          {caseStudies.filter((study) => study.media).map((study, index) => (
             <article
               key={study.name}
               className={`grid gap-10 border-t-2 border-black pt-10 lg:gap-20 ${
