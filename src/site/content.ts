@@ -185,6 +185,96 @@ export type CaseStudyMedia = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    name: "Aviel Karis Services",
+    client: "Aviel Karis Services Ltd",
+    sector: "Oil & gas, marine & industrial",
+    year: "2026",
+    summary:
+      "The corporate website for a Port Harcourt engineering and supply company serving the Niger Delta: oil and gas services, pipeline fabrication, marine support and industrial equipment, with a request-for-quotation route for clients.",
+    outcomes: [
+      "Ten core capabilities presented by discipline and filterable",
+      "Quotation requests routed straight to the procurement desk",
+      "Direct phone and WhatsApp contact on every page",
+    ],
+    tags: ["Corporate Website", "Lead Generation", "Industrial"],
+    demoUrl: "https://www.avielkarisservices.com",
+  },
+  {
+    name: "EDUCARE International",
+    client: "EDUCARE International Daycare & Nursery",
+    sector: "Early childhood education",
+    year: "2026",
+    summary:
+      "The website for a Port Harcourt nursery and pre-school with a 39-year history: class levels from toddlers to transition, the hybrid curriculum, a photo gallery, and online application and tour booking.",
+    outcomes: [
+      "Four class levels and the hybrid curriculum explained clearly",
+      "Online admission application and school-tour booking",
+      "Gallery of classroom life for parents to browse",
+    ],
+    tags: ["School Website", "Admissions", "Education"],
+    demoUrl: "https://www.educareph.org",
+  },
+  {
+    name: "Radical Clinic Staffing",
+    client: "Radical Clinic Staffing",
+    sector: "Life sciences recruitment",
+    year: "2026",
+    summary:
+      "A recruitment firm's website for biotech start-ups: four hiring services from retained search to ATS coordination, a published A–Z search process, and a client-facing hiring toolkit.",
+    outcomes: [
+      "Four hiring services explained with who each one suits",
+      "Clear A–Z search process shown step by step",
+      "Separate client and candidate routes into the firm",
+    ],
+    tags: ["Recruitment", "Corporate Website", "Life Sciences"],
+    demoUrl: "https://www.radicalclinicstaffing.com",
+  },
+  {
+    name: "Incentive Careers",
+    client: "Incentive Careers",
+    sector: "Life sciences recruitment",
+    year: "2026",
+    summary:
+      "A specialist recruitment site for pharma, biotech, medical device and consultancy employers, covering six sectors, a four-step search method, and separate pages for employers and candidates.",
+    outcomes: [
+      "Six life-sciences specialisms presented with their roles",
+      "Four-step search methodology set out for employers",
+      "Resume submission form for candidates on the home page",
+    ],
+    tags: ["Recruitment", "Corporate Website", "Life Sciences"],
+    demoUrl: "https://incentivecareers.com",
+  },
+  {
+    name: "PG Life Sciences",
+    client: "PG Life Sciences",
+    sector: "Executive search",
+    year: "2026",
+    summary:
+      "An executive search firm's website for science-led organisations, showing sectors from life science research to therapeutics, the consultant team, and a direct enquiry route for leadership hires.",
+    outcomes: [
+      "Three sector groups mapped across the full value chain",
+      "Direct enquiry route to a consultant for leadership roles",
+      "Search approach explained for research-led hiring",
+    ],
+    tags: ["Executive Search", "Corporate Website", "Life Sciences"],
+    demoUrl: "https://www.pglifesciences.com",
+  },
+  {
+    name: "UPEC Entrepreneurial Centre",
+    client: "University of Port Harcourt Entrepreneurial Centre",
+    sector: "Entrepreneurship & education",
+    year: "2026",
+    summary:
+      "The website for the University of Port Harcourt's Entrepreneurial Centre: postgraduate entrepreneurship programmes, incubation and mentorship for student and community ventures, and a news and events feed.",
+    outcomes: [
+      "Postgraduate programmes and admission routes in one place",
+      "Incubation hub for submitting and developing business ideas",
+      "News and events feed for students and partners",
+    ],
+    tags: ["University Website", "Admissions", "Enterprise"],
+    demoUrl: "https://www.upecuniport.com.ng",
+  },
+  {
     name: "OSDA Website",
     client: "Oghe Social Development Association",
     sector: "Non-profit & community development",
