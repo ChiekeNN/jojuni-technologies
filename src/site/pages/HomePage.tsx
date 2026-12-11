@@ -10,7 +10,7 @@ import { approach, blogPosts, caseStudies, services, stats, testimonials } from 
  * Kept as one constant because the slice and the grid column count have to
  * agree — a mismatch silently drops a project off the page.
  */
-const FEATURED_WORK = 5;
+const FEATURED_WORK = 12;
 
 export function HomePage() {
   useEffect(() => {
