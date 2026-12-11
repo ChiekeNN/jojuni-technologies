@@ -185,6 +185,21 @@ export type CaseStudyMedia = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    name: "OSDA Website",
+    client: "Oghe Social Development Association",
+    sector: "Non-profit & community development",
+    year: "2026",
+    summary:
+      "The website for a community association in Oghe, Nigeria working on education, healthcare, enterprise and skills: it sets out the association's vision, mission and four objectives, and carries a news section covering Oghe and the wider region.",
+    outcomes: [
+      "Vision, mission and four objectives presented in one place",
+      "Community news and photo stories published on the home page",
+      "Clear contact route for partners, agencies and volunteers",
+    ],
+    tags: ["Website", "News & Content", "Non-profit"],
+    demoUrl: "https://www.osdaworldwide.com",
+  },
+  {
     name: "Pathway Tutoring Academy",
     client: "Pathway Tutoring Academy",
     sector: "Education & online tuition",
