@@ -185,6 +185,21 @@ export type CaseStudyMedia = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    name: "Pathway Tutoring Academy",
+    client: "Pathway Tutoring Academy",
+    sector: "Education & online tuition",
+    year: "2026",
+    summary:
+      "An online tuition and after-school platform for K–12 families in the US and Canada: live academic lessons, homework support, and SAT and ACT preparation, run through separate student, parent and tutor portals that can be installed on a phone like an app.",
+    outcomes: [
+      "Live classes, materials, assignments and tests in one platform",
+      "Separate student, parent and tutor portals with their own tools",
+      "Installable on phones as an app, with after-school and weekend slots",
+    ],
+    tags: ["Web Portal", "PWA Mobile App", "E-learning"],
+    demoUrl: "https://www.pathwaytutoringacademy.com",
+  },
+  {
     name: "Get A Job App",
     client: "Get A Job",
     sector: "Employment & recruitment",
