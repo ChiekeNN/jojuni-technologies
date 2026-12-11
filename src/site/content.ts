@@ -175,6 +175,8 @@ export type CaseStudy = {
 
 export type CaseStudyMedia = {
   src: string;
+  /** Optional portrait/phone-width variant, served below 640px. Falls back to `src`. */
+  mobileSrc?: string;
   /** Describe what the interface shows — read by screen readers and shown as a caption. */
   alt: string;
   /** What kind of surface this is, used for the frame chrome. */
@@ -186,6 +188,12 @@ export type CaseStudyMedia = {
 export const caseStudies: CaseStudy[] = [
   {
     name: "Aviel Karis Services",
+    media: {
+      src: "/images/work/portfolio/aviel-karis-services-desktop.png",
+      mobileSrc: "/images/work/portfolio/aviel-karis-services-mobile.png",
+      alt: "Aviel Karis Services website",
+      kind: "browser",
+    },
     client: "Aviel Karis Services Ltd",
     sector: "Oil & gas, marine & industrial",
     year: "2026",
@@ -201,6 +209,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "EDUCARE International",
+    media: {
+      src: "/images/work/portfolio/educare-desktop.png",
+      mobileSrc: "/images/work/portfolio/educare-mobile.png",
+      alt: "EDUCARE International website",
+      kind: "browser",
+    },
     client: "EDUCARE International Daycare & Nursery",
     sector: "Early childhood education",
     year: "2026",
@@ -216,6 +230,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "Radical Clinic Staffing",
+    media: {
+      src: "/images/work/portfolio/radical-clinic-staffing-desktop.png",
+      mobileSrc: "/images/work/portfolio/radical-clinic-staffing-mobile.png",
+      alt: "Radical Clinic Staffing website",
+      kind: "browser",
+    },
     client: "Radical Clinic Staffing",
     sector: "Life sciences recruitment",
     year: "2026",
@@ -231,6 +251,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "Incentive Careers",
+    media: {
+      src: "/images/work/portfolio/incentive-careers-desktop.png",
+      mobileSrc: "/images/work/portfolio/incentive-careers-mobile.png",
+      alt: "Incentive Careers website",
+      kind: "browser",
+    },
     client: "Incentive Careers",
     sector: "Life sciences recruitment",
     year: "2026",
@@ -246,6 +272,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "PG Life Sciences",
+    media: {
+      src: "/images/work/portfolio/pg-life-sciences-desktop.png",
+      mobileSrc: "/images/work/portfolio/pg-life-sciences-mobile.png",
+      alt: "PG Life Sciences website",
+      kind: "browser",
+    },
     client: "PG Life Sciences",
     sector: "Executive search",
     year: "2026",
@@ -261,6 +293,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "UPEC Entrepreneurial Centre",
+    media: {
+      src: "/images/work/portfolio/upec-desktop.png",
+      mobileSrc: "/images/work/portfolio/upec-mobile.png",
+      alt: "UPEC Entrepreneurial Centre website",
+      kind: "browser",
+    },
     client: "University of Port Harcourt Entrepreneurial Centre",
     sector: "Entrepreneurship & education",
     year: "2026",
@@ -276,6 +314,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "OSDA Website",
+    media: {
+      src: "/images/work/portfolio/osda-worldwide-desktop.png",
+      mobileSrc: "/images/work/portfolio/osda-worldwide-mobile.png",
+      alt: "OSDA Worldwide website",
+      kind: "browser",
+    },
     client: "Oghe Social Development Association",
     sector: "Non-profit & community development",
     year: "2026",
@@ -291,6 +335,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "Pathway Tutoring Academy",
+    media: {
+      src: "/images/work/portfolio/pathway-tutoring-desktop.png",
+      mobileSrc: "/images/work/portfolio/pathway-tutoring-mobile.png",
+      alt: "Pathway Tutoring Academy website",
+      kind: "browser",
+    },
     client: "Pathway Tutoring Academy",
     sector: "Education & online tuition",
     year: "2026",
@@ -306,6 +356,12 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     name: "Get A Job App",
+    media: {
+      src: "/images/work/portfolio/get-a-job-desktop.png",
+      mobileSrc: "/images/work/portfolio/get-a-job-mobile.png",
+      alt: "Get A Job app",
+      kind: "app",
+    },
     client: "Get A Job",
     sector: "Employment & recruitment",
     year: "2026",

@@ -55,13 +55,16 @@ function BrowserFrame({ media, host, kind }: { media: Media; host?: string; kind
           <div className="flex-1" />
         )}
       </div>
-      <img
-        src={media.src}
-        alt={media.alt}
-        loading="lazy"
-        decoding="async"
-        className="block aspect-[16/10] w-full object-cover object-top"
-      />
+      <picture>
+        {media.mobileSrc ? <source media="(max-width: 639px)" srcSet={media.mobileSrc} /> : null}
+        <img
+          src={media.src}
+          alt={media.alt}
+          loading="lazy"
+          decoding="async"
+          className="block aspect-[16/10] w-full object-cover object-top"
+        />
+      </picture>
     </div>
   );
 }
