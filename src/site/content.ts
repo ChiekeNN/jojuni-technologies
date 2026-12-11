@@ -390,24 +390,6 @@ export const caseStudies: CaseStudy[] = [
     },
     // Internal tool — no public URL to link to, so no demoUrl.
   },
-  {
-    name: "Lagoon Foods",
-    client: "Lagoon Foods Ltd",
-    sector: "Food & logistics",
-    year: "2024",
-    summary: "An online store and dispatch system for a Lagos food brand, integrating deliveries, inventory, and paystack-enabled checkout.",
-    outcomes: ["Order volume tripled over one festive season", "Manual order entry eliminated completely", "Stock levels synced across two warehouses"],
-    tags: ["Online Store", "Automation", "Integrations"],
-  },
-  {
-    name: "Axis Academy",
-    client: "Axis Academy",
-    sector: "Education",
-    year: "2023",
-    summary: "A student portal for a vocational training institute: applications, course materials, results, and fee payments in a single login area.",
-    outcomes: ["1,400 students onboarded in the first term", "Admin phone calls down 80%", "Fee payments reconciled daily, not monthly"],
-    tags: ["Web Portal", "Payments", "Support"],
-  },
 ];
 
 export type BlogPost = {
