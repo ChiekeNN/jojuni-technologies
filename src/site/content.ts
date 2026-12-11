@@ -161,7 +161,7 @@ export type CaseStudy = {
   tags: string[];
   /**
    * Optional hero visual. Drop a file into `public/images/work/` and point at it
-   * with an absolute public path, e.g. "/images/work/meridian-commerce.jpg".
+   * with an absolute public path, e.g. "/images/work/example-project.jpg".
    * Cases without a `media` entry simply render the text-only layout, so the
    * page stays consistent while more visuals are cleared for publication.
    *
@@ -317,39 +317,6 @@ export const caseStudies: CaseStudy[] = [
       "Built to work on the phones most job seekers actually own",
     ],
     tags: ["Mobile App", "Web Portal", "Search"],
-  },
-  {
-    name: "MyDoc247",
-    client: "MyDoc247",
-    sector: "Healthcare & telemedicine",
-    year: "2026",
-    summary:
-      "A telemedicine marketplace on the model of a ride-hailing app, pointed at doctors instead of drivers: clinicians publish their own specialties, availability and fees, and patients book whichever one fits — then consult by chat, voice or video without leaving the app.",
-    outcomes: [
-      "Doctors set their own availability, specialties and fees",
-      "Patients match on specialty, language and price",
-      "Chat, voice and video consultations in one app",
-    ],
-    tags: ["Telemedicine", "Marketplace", "Mobile App"],
-    demoUrl: "https://mydoctor247.com.ng",
-  },
-  {
-    name: "Meridian Commerce",
-    client: "Meridian Retail",
-    sector: "Retail & e-commerce",
-    year: "2025",
-    summary: "A full rebuild of an ageing online store: new catalogue, secure checkout with local payment providers, and an editor the marketing team can use without calling us.",
-    outcomes: ["Online revenue up 38% in the first quarter", "Checkout error reports down 62%", "Pages load in under 2 seconds on Lagos connections"],
-    tags: ["Web Development", "Payments", "UI/UX"],
-  },
-  {
-    name: "Northstar Mobile",
-    client: "Northstar Health",
-    sector: "Healthcare",
-    year: "2025",
-    summary: "A patient follow-up app for private clinics: appointment reminders, visit history, and secure messaging between patients and care teams.",
-    outcomes: ["12,000 downloads in the first six months", "4.7-star average store rating", "Missed appointments down 27%"],
-    tags: ["Mobile App", "Cloud", "Security"],
   },
   {
     name: "Jojuni Automation",
@@ -625,8 +592,6 @@ export const blogPosts: BlogPost[] = [
 ];
 
 export const testimonials: { quote: string; name: string; role: string }[] = [
-  { quote: "Jojuni rebuilt our store and checkout finally just works. Sales followed within a quarter.", name: "Ifeoma Eze", role: "Operations Lead, Meridian Retail" },
-  { quote: "They explain technology in plain language and deliver on the date they promise. That is rarer than it should be.", name: "Dr. Tunde Bakare", role: "Director, Northstar Health" },
   { quote: "Our whole delivery process runs inside what they built for us. It is the first system our team did not resist.", name: "Chidi Okoro", role: "COO, Lagoon Foods" },
 ];
 

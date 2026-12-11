@@ -148,3 +148,15 @@ create table if not exists public.workspace_login_attempts (
   attempts    integer not null default 0 check (attempts >= 0),
   first_at    timestamptz not null default now()
 );
+
+-- ---------------------------------------------------------------------------
+-- Retired demo projects. These rows came from db/seed.sql and are removed from
+-- the live database here. Each statement matches only the named demo rows, so
+-- it is safe to run on every migrate and does nothing once they are gone.
+-- ---------------------------------------------------------------------------
+delete from public.workspace_messages where channel = 'Meridian Commerce';
+delete from public.workspace_files where project in ('Meridian Commerce', 'Northstar Mobile');
+delete from public.tasks where project in ('Meridian Commerce', 'Northstar Mobile');
+delete from public.projects where name in ('Meridian Commerce', 'Northstar Mobile');
+delete from public.ledger_entries
+ where description in ('Meridian milestone payment', 'Northstar discovery deposit');

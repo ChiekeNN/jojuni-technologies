@@ -644,10 +644,10 @@ function Overview({ person, tasks, projects, onNavigate, onNewTask }: { person: 
           <div className="mb-5 flex items-center justify-between"><h2 className="text-xl font-semibold tracking-[-0.02em]">Recent activity</h2><MoreHorizontal className="h-5 w-5 text-black/35" /></div>
           <div className="border-t border-black">
             {[
-              ["KI", "Kene moved a task to Review", "Meridian Commerce", "18 min"],
-              ["AM", "Ada shared release notes", "Northstar Mobile", "1 hr"],
+              ["KI", "Kene moved a task to Review", "Jojuni Automation", "18 min"],
+              ["AM", "Ada shared release notes", "Jojuni Automation", "1 hr"],
               ["EO", "Emeka uploaded a tracker", "Internal", "3 hrs"],
-              ["BN", "Bola completed API mapping", "Meridian Commerce", "Yesterday"],
+              ["BN", "Bola completed API mapping", "Internal", "Yesterday"],
             ].map(([initials, activity, project, time]) => (
               <div key={activity} className="flex gap-3 border-b border-black/10 py-4">
                 <span className="grid h-8 w-8 shrink-0 place-items-center bg-black text-[10px] font-bold text-white">{initials}</span>
@@ -705,7 +705,7 @@ function ProjectBoard({ tasks, projects, onMoveTask, onNewTask }: { tasks: Task[
     <div className="mx-auto max-w-[1500px]">
       <PageHeading eyebrow="Shared delivery" title="Project board" description="Move work through the delivery pipeline and keep every handoff visible." action={<button onClick={onNewTask} className="flex items-center gap-2 bg-[#d90429] px-4 py-3 text-sm font-semibold text-white"><Plus className="h-4 w-4" /> Add task</button>} />
       <div className="mb-6 flex items-center justify-between border-y border-black/10 py-4">
-        <div><p className="font-semibold">Meridian Commerce</p><p className="mt-1 text-xs text-black/45">Web development / 72% complete</p></div>
+        <div><p className="font-semibold">{projects[0]?.name}</p><p className="mt-1 text-xs text-black/45">{projects[0]?.client} / {projects[0]?.progress}% complete</p></div>
         <div className="hidden -space-x-2 sm:flex">{(projects[0]?.members ?? []).map((member, index) => <span key={member} className={`grid h-8 w-8 place-items-center border-2 border-[#f6f6f3] text-[10px] font-bold text-white ${index === 0 ? "bg-[#d90429]" : "bg-black"}`}>{member}</span>)}</div>
       </div>
       <div className="grid gap-4 overflow-x-auto pb-4 md:grid-cols-2 xl:grid-cols-4">

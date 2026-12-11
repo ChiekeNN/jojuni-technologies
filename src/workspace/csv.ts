@@ -7,7 +7,7 @@
  * 1. The ledger — one row per entry, in the same shape as the table on screen,
  *    with service, sub-service, project and bank broken into their own columns.
  *    Filtered to whatever the user is currently looking at, so "show me only
- *    the Fidelity expenses for Northstar" can become a spreadsheet.
+ *    the Fidelity expenses for a client" can become a spreadsheet.
  * 2. The summary — totals by category, by service, and by bank, for handing to
  *    an accountant or reading against a bank statement.
  *

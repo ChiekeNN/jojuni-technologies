@@ -718,6 +718,35 @@ export function upcomingEvents(state: WorkspaceState, limit = 8): EventItem[] {
 /* Persistence                                                         */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Projects retired from the workspace and portfolio. Their starting records were
+ * removed from `createInitialState`, but a browser that saved the workspace
+ * earlier still holds them, so loading drops them and everything tied to them.
+ */
+const RETIRED_PROJECT_IDS = ["project-meridian", "project-northstar"];
+/** Single records that belonged to the retired projects but carry no project id. */
+const RETIRED_RECORD_IDS = ["msg-6", "bm-1", "bm-2"];
+
+function isRetired(record: unknown): boolean {
+  if (!record || typeof record !== "object") return false;
+  const { id, projectId, target } = record as { id?: unknown; projectId?: unknown; target?: unknown };
+  if (typeof id === "string" && (RETIRED_PROJECT_IDS.includes(id) || RETIRED_RECORD_IDS.includes(id))) return true;
+  if (typeof projectId === "string" && RETIRED_PROJECT_IDS.includes(projectId)) return true;
+  return typeof target === "string" && RETIRED_PROJECT_IDS.some((projectId) => target.includes(projectId));
+}
+
+export function pruneRetiredProjects(state: WorkspaceState): WorkspaceState {
+  const next = { ...state } as unknown as Record<string, unknown>;
+  for (const [key, value] of Object.entries(next)) {
+    if (Array.isArray(value)) next[key] = value.filter((record) => !isRetired(record));
+  }
+  const pruned = next as unknown as WorkspaceState;
+  if (pruned.chat && Array.isArray(pruned.chat.messages)) {
+    pruned.chat = { ...pruned.chat, messages: pruned.chat.messages.filter((message) => !isRetired(message)) };
+  }
+  return pruned;
+}
+
 export function loadState(): WorkspaceState | null {
   try {
     // Anything from an older schema is dropped rather than migrated: the seed
@@ -737,7 +766,7 @@ export function loadState(): WorkspaceState | null {
     // record where the name matches, so an existing workspace starts showing
     // client history immediately instead of waiting to be re-entered by hand.
     parsed.projects = linkProjectClients(parsed.projects, parsed.people);
-    return parsed;
+    return pruneRetiredProjects(parsed);
   } catch {
     return null;
   }
@@ -769,10 +798,10 @@ export function importState(json: string): WorkspaceState {
     throw new Error("That file is not a Jojuni workspace backup.");
   }
   parsed.projects = linkProjectClients(parsed.projects, parsed.people);
-  return parsed;
+  return pruneRetiredProjects(parsed);
 }
 
-/** "Meridian Retail" on a project matches "Meridian Retail" as a client company. */
+/** "Acme Stores" on a project matches "Acme Stores" as a client company. */
 function normaliseName(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
 }
@@ -820,38 +849,6 @@ const BOLA = "person-bola";
 export function createInitialState(): WorkspaceState {
   const projects: Project[] = [
     {
-      id: "project-meridian",
-      name: "Meridian Commerce",
-      code: "MC",
-      client: "Meridian Retail",
-      service: "Web Development",
-      serviceItem: "Online Stores",
-      description: "Storefront and checkout rebuild, with a catalogue the marketing team can edit themselves.",
-      color: "#d90429",
-      start: dateDaysFromNow(-64),
-      end: dateDaysFromNow(24),
-      status: "active",
-      members: [OWNER, ADA, KENE, EMEKA],
-      clientVisible: true,
-      createdAt: isoDaysAgo(64),
-    },
-    {
-      id: "project-northstar",
-      name: "Northstar Mobile",
-      code: "NM",
-      client: "Northstar Health",
-      service: "Software & App Development",
-      serviceItem: "Mobile Apps",
-      description: "Patient follow-up app for private clinics: reminders, visit history and secure messaging.",
-      color: "#111111",
-      start: dateDaysFromNow(-38),
-      end: dateDaysFromNow(52),
-      status: "active",
-      members: [OWNER, KENE, BOLA],
-      clientVisible: true,
-      createdAt: isoDaysAgo(38),
-    },
-    {
       id: "project-automation",
       name: "Jojuni Automation",
       code: "JA",
@@ -886,132 +883,11 @@ export function createInitialState(): WorkspaceState {
   ];
 
   const todoLists: TodoList[] = [
-    { id: "list-mc-build", projectId: "project-meridian", title: "Checkout rebuild", createdAt: isoDaysAgo(40) },
-    { id: "list-mc-launch", projectId: "project-meridian", title: "Launch checklist", createdAt: isoDaysAgo(30) },
-    { id: "list-nm-build", projectId: "project-northstar", title: "Build sprint", createdAt: isoDaysAgo(20) },
     { id: "list-ja-ops", projectId: "project-automation", title: "Internal operations", createdAt: isoDaysAgo(90) },
     { id: "list-wc-run", projectId: "project-website", title: "Monthly run", createdAt: isoDaysAgo(20) },
   ];
 
   const todos: Todo[] = [
-    {
-      id: "todo-1",
-      listId: "list-mc-build",
-      projectId: "project-meridian",
-      title: "Finalise checkout error states",
-      assigneeId: KENE,
-      due: dateDaysFromNow(1),
-      done: false,
-      notes: "Cover declined card, expired session and out-of-stock race conditions.",
-      subtasks: [
-        { id: "sub-1", title: "Declined card copy", done: true },
-        { id: "sub-2", title: "Expired session redirect", done: false },
-        { id: "sub-3", title: "Out-of-stock guard", done: false },
-      ],
-      createdAt: isoDaysAgo(6),
-    },
-    {
-      id: "todo-2",
-      listId: "list-mc-build",
-      projectId: "project-meridian",
-      title: "Connect payment webhook",
-      assigneeId: BOLA,
-      due: dateDaysFromNow(-3),
-      done: false,
-      notes: "Retry on 5xx, and record every event id so replays are idempotent.",
-      subtasks: [],
-      createdAt: isoDaysAgo(12),
-    },
-    {
-      id: "todo-3",
-      listId: "list-mc-build",
-      projectId: "project-meridian",
-      title: "Catalogue import for the marketing team",
-      assigneeId: ADA,
-      due: dateDaysFromNow(4),
-      done: false,
-      notes: "",
-      subtasks: [{ id: "sub-4", title: "Sample spreadsheet", done: true }],
-      createdAt: isoDaysAgo(9),
-    },
-    {
-      id: "todo-4",
-      listId: "list-mc-launch",
-      projectId: "project-meridian",
-      title: "Run staging release checklist",
-      assigneeId: OWNER,
-      due: dateDaysFromNow(2),
-      done: false,
-      notes: "",
-      subtasks: [
-        { id: "sub-5", title: "Migrations applied", done: true },
-        { id: "sub-6", title: "Rollback rehearsed", done: false },
-      ],
-      createdAt: isoDaysAgo(5),
-    },
-    {
-      id: "todo-5",
-      listId: "list-mc-launch",
-      projectId: "project-meridian",
-      title: "Usability test notes written up",
-      assigneeId: KENE,
-      due: dateDaysFromNow(-8),
-      done: true,
-      completedAt: isoDaysAgo(8),
-      notes: "",
-      subtasks: [],
-      createdAt: isoDaysAgo(20),
-    },
-    {
-      id: "todo-6",
-      listId: "list-mc-launch",
-      projectId: "project-meridian",
-      title: "Client sign-off on checkout flow",
-      assigneeId: OWNER,
-      due: dateDaysFromNow(-1),
-      done: true,
-      completedAt: isoDaysAgo(1),
-      notes: "",
-      subtasks: [],
-      createdAt: isoDaysAgo(15),
-    },
-    {
-      id: "todo-7",
-      listId: "list-nm-build",
-      projectId: "project-northstar",
-      title: "Appointment reminder service",
-      assigneeId: BOLA,
-      due: dateDaysFromNow(6),
-      done: false,
-      notes: "Runs every 15 minutes; quiet hours respected per clinic.",
-      subtasks: [{ id: "sub-7", title: "Timezone handling", done: false }],
-      createdAt: isoDaysAgo(7),
-    },
-    {
-      id: "todo-8",
-      listId: "list-nm-build",
-      projectId: "project-northstar",
-      title: "Onboarding flow prototype",
-      assigneeId: KENE,
-      due: dateDaysFromNow(3),
-      done: false,
-      notes: "",
-      subtasks: [],
-      createdAt: isoDaysAgo(11),
-    },
-    {
-      id: "todo-9",
-      listId: "list-nm-build",
-      projectId: "project-northstar",
-      title: "Clinic admin interview notes",
-      assigneeId: OWNER,
-      due: dateDaysFromNow(-12),
-      done: true,
-      completedAt: isoDaysAgo(12),
-      notes: "",
-      subtasks: [],
-      createdAt: isoDaysAgo(25),
-    },
     {
       id: "todo-10",
       listId: "list-ja-ops",
@@ -1053,65 +929,6 @@ export function createInitialState(): WorkspaceState {
 
   const posts: Post[] = [
     {
-      id: "post-1",
-      projectId: "project-meridian",
-      title: "Checkout rebuild is ready for review",
-      body:
-        "The new checkout is on staging and the full path works end to end: cart, address, payment, confirmation.\n\nThe error states still need copy review before we open it to the client. Everything else is ready for anyone who wants to click through.",
-      authorId: OWNER,
-      category: "Announcement",
-      pinned: true,
-      clientVisible: true,
-      createdAt: isoDaysAgo(2),
-      replies: [
-        {
-          id: "reply-1",
-          authorId: KENE,
-          body: "Clicked through this morning. The declined-card message is still the placeholder — I'll have wording by tomorrow.",
-          createdAt: isoDaysAgo(2, 11),
-        },
-        {
-          id: "reply-2",
-          authorId: ADA,
-          body: "Nice. I've added the remaining copy items to the launch checklist so they don't get lost.",
-          createdAt: isoDaysAgo(1, 10),
-        },
-      ],
-    },
-    {
-      id: "post-2",
-      projectId: "project-meridian",
-      title: "Decision: we are keeping the one-page checkout",
-      body:
-        "We compared the two-step version against the single page with the team on Monday. Staying with one page — fewer drop-offs in testing and less to maintain.\n\nRecorded here so we do not reopen it next quarter.",
-      authorId: OWNER,
-      category: "Discussion",
-      pinned: false,
-      clientVisible: true,
-      createdAt: isoDaysAgo(9),
-      replies: [],
-    },
-    {
-      id: "post-3",
-      projectId: "project-northstar",
-      title: "Kickoff notes and what we heard from clinics",
-      body:
-        "Three clinic managers, same three complaints: reminders arrive late, visit history is scattered, and nobody trusts a chat tool that is not the one they already use.\n\nOur answer is reminders on a schedule they control, one timeline per patient, and messages that stay inside the app.",
-      authorId: ADA,
-      category: "Announcement",
-      pinned: false,
-      clientVisible: true,
-      createdAt: isoDaysAgo(16),
-      replies: [
-        {
-          id: "reply-3",
-          authorId: OWNER,
-          body: "Good summary. Let's not over-promise on the chat side — secure messaging is the hard part.",
-          createdAt: isoDaysAgo(15, 14),
-        },
-      ],
-    },
-    {
       id: "post-4",
       projectId: "project-automation",
       title: "This workspace replaces three tools",
@@ -1139,77 +956,19 @@ export function createInitialState(): WorkspaceState {
   ];
 
   const chats: ChatMessage[] = [
-    { id: "chat-1", projectId: "project-meridian", authorId: ADA, body: "Morning — staging is up if anyone wants to click the new checkout.", createdAt: isoDaysAgo(1, 8) },
-    { id: "chat-2", projectId: "project-meridian", authorId: KENE, body: "On it after standup. The error copy is the last thing I owe you.", createdAt: isoDaysAgo(1, 9) },
-    { id: "chat-3", projectId: "project-meridian", authorId: OWNER, body: "Reminder that the client review is Thursday, so let's have copy locked tomorrow.", createdAt: isoDaysAgo(1, 10) },
-    { id: "chat-4", projectId: "project-northstar", authorId: BOLA, body: "Reminder service is running on the staging cron. Quiet hours still behave.", createdAt: isoDaysAgo(2, 13) },
     { id: "chat-5", projectId: "project-automation", authorId: ADA, body: "I moved the last of the tracker into the card table. Nothing left in the sheet.", createdAt: isoDaysAgo(3, 15) },
   ];
 
   const events: EventItem[] = [
-    { id: "event-1", projectId: "project-meridian", title: "Client review — checkout", date: dateDaysFromNow(3), time: "10:00", kind: "Meeting", createdAt: isoDaysAgo(3) },
-    { id: "event-2", projectId: "project-meridian", title: "Checkout launch", date: dateDaysFromNow(24), time: "09:00", kind: "Milestone", createdAt: isoDaysAgo(30) },
-    { id: "event-3", projectId: "project-meridian", title: "Copy freeze", date: dateDaysFromNow(1), time: "17:00", kind: "Deadline", createdAt: isoDaysAgo(2) },
-    { id: "event-4", projectId: "project-northstar", title: "Prototype walkthrough", date: dateDaysFromNow(7), time: "14:00", kind: "Meeting", createdAt: isoDaysAgo(5) },
-    { id: "event-5", projectId: "project-northstar", title: "Beta opens to two clinics", date: dateDaysFromNow(52), time: "09:00", kind: "Milestone", createdAt: isoDaysAgo(10) },
     { id: "event-6", projectId: "project-automation", title: "Automation handover", date: dateDaysFromNow(10), time: "12:00", kind: "Milestone", createdAt: isoDaysAgo(7) },
     { id: "event-7", projectId: "project-website", title: "Monthly report due", date: dateDaysFromNow(5), time: "16:00", kind: "Deadline", createdAt: isoDaysAgo(1) },
   ];
 
   const folders: Folder[] = [
-    { id: "folder-mc-design", projectId: "project-meridian", name: "Design" },
-    { id: "folder-mc-contracts", projectId: "project-meridian", name: "Contracts" },
-    { id: "folder-nm-research", projectId: "project-northstar", name: "Research" },
     { id: "folder-ja-ops", projectId: "project-automation", name: "Operations" },
   ];
 
   const docs: DocFile[] = [
-    {
-      id: "doc-1",
-      projectId: "project-meridian",
-      folderId: "folder-mc-design",
-      name: "Checkout flow — final decisions",
-      kind: "doc",
-      body:
-        "## One page, not two\n\nWe keep the single-page checkout. Fewer drop-offs in testing.\n\n## Error handling\n\n- Declined card: explain, offer retry, keep the cart intact\n- Expired session: return to payment with the cart preserved\n- Out of stock: block the line item, not the order\n\n## Open questions\n\nPayment provider retry window is still unconfirmed.",
-      clientVisible: true,
-      updatedAt: isoDaysAgo(1),
-      createdAt: isoDaysAgo(14),
-    },
-    {
-      id: "doc-2",
-      projectId: "project-meridian",
-      folderId: "folder-mc-design",
-      name: "Storefront moodboard",
-      kind: "link",
-      body: "https://www.jojunitechnologies.com.ng/portfolio",
-      clientVisible: true,
-      updatedAt: isoDaysAgo(20),
-      createdAt: isoDaysAgo(20),
-    },
-    {
-      id: "doc-3",
-      projectId: "project-meridian",
-      folderId: "folder-mc-contracts",
-      name: "Statement of work.pdf",
-      kind: "file",
-      body: "Signed scope, milestones and payment schedule.",
-      clientVisible: false,
-      updatedAt: isoDaysAgo(60),
-      createdAt: isoDaysAgo(60),
-    },
-    {
-      id: "doc-4",
-      projectId: "project-northstar",
-      folderId: "folder-nm-research",
-      name: "Clinic interviews — themes",
-      kind: "doc",
-      body:
-        "## What keeps coming up\n\n1. Reminders arrive too late to be useful\n2. Visit history is split across paper and two systems\n3. Nobody wants another chat app they have to check\n\n## What we are not doing\n\nBuilding a full clinical record system. This is follow-up only.",
-      clientVisible: true,
-      updatedAt: isoDaysAgo(12),
-      createdAt: isoDaysAgo(18),
-    },
     {
       id: "doc-5",
       projectId: "project-automation",
@@ -1224,66 +983,16 @@ export function createInitialState(): WorkspaceState {
   ];
 
   const cardColumns: CardColumn[] = [
-    { id: "col-mc-backlog", projectId: "project-meridian", name: "Backlog", position: 0 },
-    { id: "col-mc-progress", projectId: "project-meridian", name: "In progress", position: 1 },
-    { id: "col-mc-review", projectId: "project-meridian", name: "In review", position: 2 },
-    { id: "col-mc-done", projectId: "project-meridian", name: "Done", position: 3 },
-    { id: "col-nm-backlog", projectId: "project-northstar", name: "Backlog", position: 0 },
-    { id: "col-nm-progress", projectId: "project-northstar", name: "In progress", position: 1 },
-    { id: "col-nm-done", projectId: "project-northstar", name: "Done", position: 2 },
   ];
 
   const cards: Card[] = [
-    { id: "card-1", projectId: "project-meridian", columnId: "col-mc-backlog", title: "Gift card support", notes: "Requested by the client. Not in the current scope.", assigneeId: "", due: "", createdAt: isoDaysAgo(15) },
-    { id: "card-2", projectId: "project-meridian", columnId: "col-mc-backlog", title: "Saved addresses", notes: "", assigneeId: KENE, due: dateDaysFromNow(14), createdAt: isoDaysAgo(13) },
-    { id: "card-3", projectId: "project-meridian", columnId: "col-mc-progress", title: "Payment retry handling", notes: "Idempotent event ids so replays do not double-charge.", assigneeId: BOLA, due: dateDaysFromNow(2), createdAt: isoDaysAgo(8) },
-    { id: "card-4", projectId: "project-meridian", columnId: "col-mc-review", title: "Declined card copy", notes: "", assigneeId: KENE, due: dateDaysFromNow(1), createdAt: isoDaysAgo(5) },
-    { id: "card-5", projectId: "project-meridian", columnId: "col-mc-done", title: "Address validation", notes: "", assigneeId: BOLA, due: "", createdAt: isoDaysAgo(22) },
-    { id: "card-6", projectId: "project-northstar", columnId: "col-nm-backlog", title: "Multi-clinic admin roles", notes: "", assigneeId: "", due: "", createdAt: isoDaysAgo(10) },
-    { id: "card-7", projectId: "project-northstar", columnId: "col-nm-progress", title: "Reminder quiet hours", notes: "", assigneeId: BOLA, due: dateDaysFromNow(6), createdAt: isoDaysAgo(7) },
-    { id: "card-8", projectId: "project-northstar", columnId: "col-nm-done", title: "Patient timeline view", notes: "", assigneeId: KENE, due: "", createdAt: isoDaysAgo(19) },
   ];
 
   const hill: HillScope[] = [
-    { id: "hill-1", projectId: "project-meridian", label: "Checkout flow", progress: 82 },
-    { id: "hill-2", projectId: "project-meridian", label: "Catalogue import", progress: 38 },
-    { id: "hill-3", projectId: "project-meridian", label: "Payment integration", progress: 61 },
-    { id: "hill-4", projectId: "project-meridian", label: "Launch runbook", progress: 12 },
-    { id: "hill-5", projectId: "project-northstar", label: "Reminders", progress: 44 },
-    { id: "hill-6", projectId: "project-northstar", label: "Secure messaging", progress: 18 },
-    { id: "hill-7", projectId: "project-northstar", label: "Onboarding", progress: 55 },
     { id: "hill-8", projectId: "project-automation", label: "Reporting", progress: 74 },
   ];
 
   const checkins: Checkin[] = [
-    {
-      id: "checkin-1",
-      projectId: "project-meridian",
-      prompt: "What did you work on this week?",
-      schedule: "Every Monday at 9:00",
-      answers: [
-        { id: "ans-1", authorId: KENE, body: "Error states and the declined-card copy. Staging is ready to click through.", createdAt: isoDaysAgo(2, 9) },
-        { id: "ans-2", authorId: BOLA, body: "Webhook retries, and I wrote down every event id we receive so replays are safe.", createdAt: isoDaysAgo(2, 10) },
-      ],
-    },
-    {
-      id: "checkin-2",
-      projectId: "project-meridian",
-      prompt: "Anything blocking you?",
-      schedule: "Every Friday at 15:00",
-      answers: [
-        { id: "ans-3", authorId: ADA, body: "Waiting on the client's product feed before the catalogue import can finish.", createdAt: isoDaysAgo(3, 15) },
-      ],
-    },
-    {
-      id: "checkin-3",
-      projectId: "project-northstar",
-      prompt: "What are you working on this week?",
-      schedule: "Every Monday at 9:00",
-      answers: [
-        { id: "ans-4", authorId: BOLA, body: "Reminder service scheduling and the quiet-hours rules.", createdAt: isoDaysAgo(1, 9) },
-      ],
-    },
   ];
 
   const notes: Note[] = [
@@ -1302,8 +1011,6 @@ export function createInitialState(): WorkspaceState {
   ];
 
   const bookmarks: Bookmark[] = [
-    { id: "bm-1", label: "Checkout launch checklist", target: "project/project-meridian/todos", createdAt: isoDaysAgo(4) },
-    { id: "bm-2", label: "Clinic interview notes", target: "project/project-northstar/files", createdAt: isoDaysAgo(11) },
   ];
 
   const ledger: LedgerEntry[] = [
@@ -1503,16 +1210,6 @@ export function createInitialState(): WorkspaceState {
       attachments: [],
       reactions: [{ emoji: "like", personIds: [OWNER] }],
       createdAt: isoDaysAgo(9, 11),
-    },
-    {
-      id: "msg-6",
-      chatId: "thread-dm-ada",
-      authorId: ADA,
-      kind: "text",
-      body: "Do you want me to send the Meridian staging link to the client today, or wait until Friday?",
-      attachments: [],
-      reactions: [],
-      createdAt: isoDaysAgo(3, 14),
     },
     {
       id: "msg-7",

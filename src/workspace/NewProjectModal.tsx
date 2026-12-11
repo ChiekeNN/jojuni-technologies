@@ -184,7 +184,7 @@ export function NewProjectModal({
             onKeyDown={(event) => {
               if (event.key === "Enter") submit();
             }}
-            placeholder="e.g. Meridian Commerce"
+            placeholder="e.g. Website rebuild"
           />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
