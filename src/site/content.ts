@@ -187,6 +187,21 @@ export type CaseStudyMedia = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    name: "Rydli Ride Hailing",
+    client: "Rydli",
+    sector: "Mobility & ride hailing",
+    year: "2026",
+    summary:
+      "A ride-hailing web app for Nigerian passengers and drivers. Riders book trips from their phone; drivers register and submit identity documents for review before they can take fares.",
+    outcomes: [
+      "Phone-number sign-in with one-time codes for passengers and drivers",
+      "Separate passenger and driver journeys from one login",
+      "Driver KYC review handled through an admin approval queue",
+    ],
+    tags: ["Ride Hailing", "Web App", "Mobility"],
+    demoUrl: "https://rydli-car-hailing-app.vercel.app/login",
+  },
+  {
     name: "Aviel Karis Services",
     media: {
       src: "/images/work/portfolio/aviel-karis-services-desktop.png",
