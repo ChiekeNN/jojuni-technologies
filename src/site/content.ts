@@ -188,6 +188,12 @@ export type CaseStudyMedia = {
 export const caseStudies: CaseStudy[] = [
   {
     name: "Rydli Ride Hailing",
+    media: {
+      src: "/images/work/portfolio/rydli-desktop.png",
+      mobileSrc: "/images/work/portfolio/rydli-mobile.png",
+      alt: "Rydli sign-in screen where passengers or drivers choose a role and enter a Nigerian phone number",
+      kind: "browser",
+    },
     client: "Rydli",
     sector: "Mobility & ride hailing",
     year: "2026",
