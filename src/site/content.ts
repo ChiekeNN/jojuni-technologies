@@ -205,7 +205,7 @@ export const caseStudies: CaseStudy[] = [
       "Driver KYC review handled through an admin approval queue",
     ],
     tags: ["Ride Hailing", "Web App", "Mobility"],
-    demoUrl: "https://rydli-car-hailing-app.vercel.app/login",
+    demoUrl: "https://www.rydli.com.ng",
   },
   {
     name: "Aviel Karis Services",
